@@ -1,0 +1,37 @@
+/* Overlay only. The hero, wordmark and navigation keep the dimensions in editorial.css. */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.charms{position:absolute;inset:0;pointer-events:none;user-select:none;--heart-x:89%;--heart-y:5.4vw}
+.charm{position:absolute;display:block;left:var(--x);width:var(--size);transform-origin:center;transform:translate(-50%,-50%) rotate(var(--tilt,0deg))}
+.charm img{width:100%;height:auto;animation:floatCharm var(--cycle,6s) ease-in-out var(--delay) infinite}
+.sweet{--x:var(--heart-x);--tilt:18deg;--size:5.5vw;top:var(--heart-y);--cycle:5.9s}
+.shine{--x:calc(var(--heart-x) - 3.65vw);--size:1.9vw;top:calc(var(--heart-y) - 1.18vw)}
+.stellar{--x:9%;--tilt:-24deg;--size:4.7vw;top:calc(100% - 6.55vw);--cycle:7.8s}
+.pocket{--x:71%;--tilt:-17deg;--size:10.55vw;top:calc(100% - 5.85vw);--cycle:7.2s}
+.ring{--x:33%;--tilt:-20deg;--size:13.9vw;top:5.32vw;--cycle:8.9s}
+.spark{--x:40.45%;--size:3.26vw;top:3.55vw}
+.tiny{--x:42.36%;--size:1.28vw;top:5.1vw}
+.spot{--x:79.4%;--size:3.54vw;--tilt:24deg;top:6.25vw;--cycle:5.2s}
+.shine img,.spark img,.tiny img{animation:lightCatch 4.4s ease-in-out var(--delay) infinite}
+@keyframes floatCharm{0%,100%{transform:translateY(-2%) rotate(-1.6deg)}50%{transform:translateY(2%) rotate(1.6deg)}}
+@keyframes lightCatch{0%,100%{transform:scale(.75)}50%{transform:scale(1.05)}}
+@media(min-width:681px) and (max-width:850px){
+ .ring{--x:41%;top:9vw;--size:16vw}
+ .spark{--x:50%;top:6vw}
+ .tiny{--x:52%;top:7.7vw}
+ .spot{top:4.1vw;--size:5.2vw}
+ .pocket{--x:62%;--size:12.45vw;top:calc(100% - 7.5vw)}
+}
+@media(max-width:680px){
+ .charms{--heart-x:89%;--heart-y:11vw}
+ .sweet{--size:10.2vw;--tilt:16deg}
+ .shine{--x:calc(var(--heart-x) - 6.35vw);--size:3.75vw;top:calc(var(--heart-y) - 1.35vw)}
+ .stellar{--x:12%;--size:7.4vw;top:calc(100% - 10.1vw)}
+ .pocket{--x:69%;--size:17.2vw;top:calc(100% - 9.55vw)}
+ .ring{--x:max(65%,215px);--size:22.3vw;top:calc(1.35rem + 8.8vw)}
+ .spark{--x:calc(max(65%,215px) + 12.4vw);--size:6vw;top:calc(1.35rem + 5.15vw)}
+ .tiny{--x:calc(max(65%,215px) + 15.5vw);--size:2.55vw;top:calc(1.35rem + 8.15vw)}
+ .spot{--x:34%;--size:6vw;top:calc(2.75rem + 10.1vw)}
+ .charms:not(.inset-heart) .sweet{--x:91%;top:calc(100% - 10vw)}
+ .charms:not(.inset-heart) .shine{display:none}
+}
+@media(prefers-reduced-motion:reduce){.charm img{animation:none}}

@@ -1,0 +1,204 @@
+/* The LCD is aligned to the inside of the bezel in all three square product shots. */
+.pocket-photo{position:relative;display:block;width:100%;aspect-ratio:1;user-select:none;-webkit-user-select:none}
+/* The sheet is ordered pink, ivory, sky. Only the crop moves. */
+.shell-photo{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;isolation:isolate;filter:brightness(1.16);mix-blend-mode:multiply}
+.shell-photo img{width:300%;height:100%;max-width:none;transform:translateX(var(--shift,0))}
+.shell-photo[data-shell=ivory]{--shift:calc(-100% / 3)}
+.shell-photo[data-shell=sky]{--shift:calc(-200% / 3)}
+/* Cool the paper and silver chain, preserving the coloured shell. */
+.shell-photo::after{content:"";position:absolute;inset:0;background:#efeff7;mix-blend-mode:color;mask-image:radial-gradient(ellipse 32% 37% at 37% 55%,transparent 84%,#000 102%)}
+/* Blend the photo paper into Pearl without tinting the interactive LCD. */
+.try-on,.pocket-tile,.product-display .pocket-photo{background:var(--pearl);isolation:isolate}
+.shell-photo{mask-image:linear-gradient(90deg,transparent,#000 5% 93%,transparent),linear-gradient(transparent,#000 5% 93%,transparent);mask-composite:intersect}
+.lcd{display:block;position:absolute;left:23.12%;top:37.02%;width:28.74%;height:27.95%;transform:matrix(1,.103,-.14,1,0,0);border-radius:9%;overflow:hidden;background:#f6f7ff;isolation:isolate}
+button.lcd{cursor:grab;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+button.lcd:active{cursor:grabbing}
+.lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#2222401a,transparent 33%,#fff2 58%,#29284c0c);box-shadow:inset 0 .2em .6em #24214050;border-radius:inherit}
+.lcd-strip{display:flex;width:100%;height:100%;align-items:stretch;pointer-events:none}
+.pet-frame{display:block;flex:none;width:100%;height:100%;background:url(../assets/pocket/looks.webp) 0 0/300% 200% no-repeat}
+.lcd .pet-frame{filter:saturate(.94)}
+.lcd-strip .pet-frame:first-child{margin-left:-100%}
+.pet-1{background-position:50% 0}.pet-2{background-position:100% 0}.pet-3{background-position:0 100%}.pet-4{background-position:50% 100%}
+.try-on{display:grid;grid-template-columns:1fr min(43vw,560px,63svh) 1fr;align-items:center;text-align:center;position:relative}
+/* Lighten only the backdrop. The device stays opaque over the gradient. */
+.try-on{background:linear-gradient(#ffffff7a,#ffffff7a),var(--pearl)}
+.try-on .pocket-photo{mask-image:linear-gradient(90deg,transparent,#000 5% 94%,transparent)}
+.try-on .shell-photo,.try-on .reverse{
+ mix-blend-mode:normal;
+ filter:brightness(1.055);
+ mask-image:radial-gradient(ellipse 39% 44% at 37% 55%,black 84%,transparent 100%),
+            radial-gradient(ellipse 26% 34% at 64% 34%,black 85%,transparent 100%),
+            radial-gradient(ellipse 14% 18% at 82% 56%,black 70%,transparent 100%);
+ mask-composite:add;
+}
+#offer .try-on{margin-bottom:42px}
+.try-on .pocket-focus{grid-area:1 / 2}
+.pocket-focus{min-width:0;position:relative}
+.pet-chooser,.shell-chooser,.shell-picks,.pet-thumbs{display:flex;align-items:center;justify-content:center}
+.pet-chooser,.shell-chooser{flex-direction:column;z-index:1;padding:25px 0}
+.pet-chooser{grid-area:1 / 1}
+.shell-chooser{grid-area:1 / 3}
+.pet-name{display:block;font:400 clamp(2rem,3.2vw,3.9rem)/1.16 var(--serif);letter-spacing:-.04em}
+.pet-name:lang(zh){font-size:clamp(1.6rem,2.6vw,3rem);letter-spacing:0}
+.pet-garment,.shell-label{font-size:clamp(1rem,1.25vw,1.4rem)}
+.pet-garment{display:block;margin-top:.45rem}
+.pet-thumbs{gap:clamp(4px,.59vw,11px);margin-top:1.5rem}
+.pet-thumbs button{border-radius:22%;padding:2px;width:clamp(40px,4vw,66px);aspect-ratio:1;border:1.75px solid transparent;transition:transform .18s}
+.pet-thumbs .pet-frame{border-radius:18%}
+.pet-thumbs button[aria-pressed=true],.shell-picks button[aria-pressed=true]{border-color:currentColor}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pet-thumbs button:hover,.shell-picks button:hover{transform:translateY(-3px)}}
+.shell-picks{margin:1rem 0 1.8rem;gap:10px}
+.shell-picks button{width:46px;height:46px;border:1.75px solid transparent;border-radius:50%;padding:4px;transition:transform .18s}
+.shell-picks button::before{content:"";display:block;height:100%;border-radius:50%;background:radial-gradient(ellipse at 32% 14%,#fff9,transparent 45%),var(--shell);box-shadow:inset -2px -3px 7px #29233824,inset 0 0 0 1px #43252a16}
+.shell-picks [value=pink]{--shell:#f5afc7}
+.shell-picks [value=sky]{--shell:#93cdf2}
+.shell-picks [value=ivory]{--shell:#fffaf0}
+.product-display{max-width:670px;margin:auto}
+.pet-caption{margin-top:1rem;text-align:center;font-weight:600}
+.product .pocket-photo{width:auto;max-width:100%;margin:auto;height:100%}
+.pocket-tile{display:grid;place-items:center;aspect-ratio:1.55;overflow:hidden}
+.pocket-tile .pocket-photo{width:64.516%;height:auto}
+@media(max-width:960px){
+ .try-on{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ .try-on .pocket-focus{grid-area:1 / 1 / 2 / 3;width:min(100%,480px);margin:auto}
+ .pet-chooser{grid-area:2 / 1}.shell-chooser{grid-area:2 / 2}
+ .pet-chooser,.shell-chooser{padding:10px 0 25px}
+ .pet-thumbs,.shell-picks{margin:10px 0 0}
+ .shell-chooser .btn{margin-top:12px}
+ .pet-thumbs button{width:clamp(43px,7vw,60px)}
+}
+@media(max-width:610px){
+ .try-on{display:flex;flex-direction:column}
+ .try-on .pocket-focus{width:100%}
+ .pet-chooser{padding:12px 0 14px}
+ .pet-name,.pet-name:lang(zh){font-size:1.6rem}
+ .pet-garment{margin-top:2px;font-size:.94rem}
+ .pet-thumbs button{width:clamp(42px,13vw,57px)}
+ .shell-chooser{display:grid;grid-template-columns:1fr auto;gap:10px 6px;padding:0 0 25px;width:94%;max-width:326px}
+ .shell-label{font-size:.92rem}
+ .shell-picks{margin:0;gap:2px}
+ .shell-picks button{width:42px;height:42px}
+ .shell-chooser .btn{grid-column:1/-1;margin:0;justify-self:center}
+}
+
+@media(max-width:610px){
+ #offer .opening{margin-bottom:20px}
+ #offer .opening p{font-size:1.55rem}
+ #offer .opening p:lang(zh){font-size:1.37rem}
+ .contents.over-pocket .chapBtn[aria-expanded=false]{width:40px;padding:0;gap:0;font-size:0}
+}
+
+/* One square per colour. */
+.back-sheet{display:block;position:relative;isolation:isolate;aspect-ratio:3}
+.reverse{position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.reverse .back-sheet{width:300%;transform:translateX(var(--back-shift,0))}
+.reverse[data-shell=ivory]{--back-shift:-33.333333%}
+.reverse[data-shell=sky]{--back-shift:-66.666667%}
+.show-back .pocket-photo{visibility:hidden}
+.show-back .reverse{visibility:visible}
+.flip-view{position:absolute;bottom:4%;right:3%;background:#fffe;border:1px solid #16142430;border-radius:32px;display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;font-size:.92rem;font-weight:550}
+.flip-view:hover{border-color:currentColor}
+.look-photo{aspect-ratio:3/2;object-fit:contain;background:#efedf1}
+.lookbook{margin:0 0 46px}
+.gift-pair{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:32px}
+.gift-pair a{min-width:0}
+.included-knit{display:flex;align-items:center;gap:16px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+.included-knit img{width:clamp(112px,10vw,170px)}
+.product .pocket-tile{aspect-ratio:1.5}
+.product .pocket-tile .pocket-photo{width:66.6667%}
+.pocket-tile.set{display:flex;background:var(--pearl)}
+.product .set .pocket-photo{width:50%}
+.folded-knit{width:50%;overflow:hidden}
+.folded-knit img{width:200%;max-width:none}
+@media(max-width:850px){
+ .lookbook,.collections #apparel .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .product .placeholder{aspect-ratio:1.5}
+ .product .placeholder span{font-size:.875rem;gap:5px}
+}
+@media(max-width:680px){
+ .lookbook,.collections #apparel .shelf,#shelf:has(.look-photo){grid-template-columns:1fr;gap:26px}
+ .product:has(.look-photo) .rail{display:flex;margin-top:10px}
+ .product:has(.look-photo) .rail h4{margin-bottom:0}
+ .gift-pair{grid-template-columns:1fr;gap:10px}
+ .flip-view{right:1.5%;bottom:2%;padding:7px 10px;gap:4px;font-size:.875rem}
+}
+
+.lookbook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0}
+.lookbook h4{margin:18px 0 6px;font-size:clamp(1.2rem,1.7vw,2rem)}
+.lookbook p{color:var(--muted);font-size:1rem}
+.lookbook h4:has(span){display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lookbook h4 span{font:500 clamp(1rem,1.15vw,1.4rem)/1.3 var(--sans);white-space:nowrap;letter-spacing:0}
+.folio .opening.extras{margin-top:clamp(54px,7vw,128px)}
+.extras-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.gift-pair>*{min-width:0}
+@media(max-width:740px){.lookbook{grid-template-columns:1fr;gap:32px}.shell-chooser{padding-bottom:22px}}
+@media(min-width:1000px){
+ .contents{left:10px;bottom:15px}
+ .contents:not(:hover):not(:focus-within) .chapBtn[aria-expanded=false]{width:38px;padding:0;gap:0;font-size:0}
+}
+
+@media(min-width:741px){
+ .lookbook{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:42px}
+ .lookbook figure{grid-column:span 2}
+ .lookbook figure:nth-child(n+4){grid-column:span 3}
+}
+.back-sheet img{display:block;width:100%;height:100%;max-width:none}
+.holiday-edition,.tabletop{display:block;position:relative;width:100%;max-width:1080px;margin:1.5rem auto 3rem;overflow:hidden}
+.opening small{display:inline-block;font-size:clamp(15px,1.3vw,22px);line-height:1.65;letter-spacing:normal;margin-top:.75em}
+/* The original transparent mark is always drawn at its own aspect ratio. */
+.heart-print{position:absolute;left:12.11%;top:49%;width:8.84%;aspect-ratio:540/465;transform:translate(-50%,-50%) rotate(1deg);background:#874359a3;mask:url(../assets/pocket/dogs-heart.png) center/contain no-repeat;pointer-events:none}
+.heart-print:nth-of-type(2){left:45.4433%;background:#775c4999}
+.heart-print:nth-of-type(3){left:78.7767%;background:#275879a3}
+#author .opening p{font-size:clamp(18px,1.75vw,30px);max-width:55em;letter-spacing:0;line-height:1.5}
+.founderStory{display:block;margin-top:1em;font:400 clamp(16px,1.3vw,22px)/1.8 var(--serif);max-width:46em}
+#acquire .tabletop{height:auto;display:block;visibility:visible;opacity:1}
+.try-on .reverse{transform:translate(1.1%,.4%)}
+#entry details:last-child{border-block-end:0}
+.holiday-edition{margin-top:0;max-width:none;overflow:visible}
+/* Balance the clear margins of the photographed bodies and their chains. */
+.holiday-edition .back-sheet{width:min(100%,1080px);margin:auto;left:1.17%}
+@media(min-width:1130px){.holiday-edition .back-sheet{left:12.6px}}
+/* One shared phase keeps every ornament on the same flowing curve. */
+.digital-gifts{
+ --size:clamp(38px,4.7vw,74px);
+ --distance:calc(max(740px,100vw) + var(--size));
+ --period:20s;
+ position:relative;list-style:none;width:100vw;margin:0 calc(50% - 50vw) clamp(6px,1.4vw,22px);padding:0;
+ height:clamp(128px,14vw,220px);overflow:hidden;pointer-events:none
+}
+.digital-gifts li{
+ position:absolute;left:calc(-1 * var(--size));width:var(--size);height:100%;display:grid;place-items:center;
+ animation:holidayTravel var(--period) linear infinite,holidayWave calc(var(--period) / 2) ease-in-out infinite;
+ animation-delay:calc((var(--slot) + .5) * var(--period) / var(--count) * -1)
+}
+.digital-gifts .gift-sprite{background:url(../assets/collection/holiday-accessories.png) no-repeat;display:block;width:100%;aspect-ratio:1;animation:holidaySway 4.8s ease-in-out infinite alternate;animation-delay:calc(-1.2s * var(--slot))}
+.digital-gifts .cane{clip-path:inset(0 15%)}
+.digital-gifts .white-moustache{width:95%;filter:grayscale(1) brightness(2.95) contrast(1.45)}
+.digital-gifts .glint::after{
+ content:"";width:clamp(6px,.75vw,12px);aspect-ratio:1;
+ background:#d6af65;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)
+}
+@keyframes holidayTravel{from{translate:0 0}to{translate:var(--distance) 0}}
+@keyframes holidayWave{0%,100%{transform:translateY(20%)}50%{transform:translateY(-20%)}}
+@keyframes holidaySway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:740px){.digital-gifts{--period:15s}}
+@media(prefers-reduced-motion:reduce),print{
+ .digital-gifts{display:flex;justify-content:space-evenly;align-items:center;height:auto;padding-block:28px}
+ .digital-gifts li,.digital-gifts .gift-sprite{position:static;width:min(8vw,64px);animation:none}
+ .digital-gifts .glint{display:none}
+}
+.back-sheet .clear-rim{
+ position:absolute;inset:0;pointer-events:none;
+ filter:saturate(.41) contrast(.68) brightness(1.175) blur(.45px);
+ -webkit-mask:url(../assets/collection/rims.svg) center/100% 100% no-repeat;
+ mask:url(../assets/collection/rims.svg) center/100% 100% no-repeat
+}
+#acquire .tabletop{filter:brightness(1.05);margin-top:clamp(2.5rem,4vw,3.5rem);width:100vw;max-width:none;margin-inline:calc(50% - 50vw)}
+@media screen{
+ #acquire.chapter{padding-bottom:clamp(52px,6vw,88px)}
+ #acquire .tabletop{margin-bottom:0}
+ #acquire .holiday-edition + .prose{
+  margin-top:clamp(64px,6vw,88px);
+  padding-block:clamp(24px,2.25vw,32px) clamp(14px,1.8vw,26px)
+ }
+}
