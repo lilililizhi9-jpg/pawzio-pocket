@@ -20,7 +20,6 @@ function header(){
  document.body.className='caseView';
  document.documentElement.lang=zh?'zh-Hans':'en-CA';
  $('#skip').textContent=t('Skip to content','跳到正文');
- document.title='PAWZIO · '+t('Pocket & Wardrobe','电子宠物与衣柜');
  const items=tags();
  $('#top').innerHTML=`<a class="word" href="#case" aria-label="PAWZIO">${wordmark()}</a>
  <div class="bar"><nav id="nav" aria-label="${t('Main','主导航')}">${items.map(([id,text])=>link(id,text,route()===id?'active':'')).join('')}</nav>
