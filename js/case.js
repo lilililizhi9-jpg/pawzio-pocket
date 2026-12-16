@@ -101,8 +101,8 @@ function campaignPage(){return section('acquire',t('One wardrobe. Two worlds.','
  ${line(t('Holiday gifts','节日礼物'),'')}
  <div class="holiday-edition">
   <ul class="digital-gifts" style="--count:${holidayAccessories.length}" aria-label="${t('Digital accessories','数字配饰')}">
-   ${holidayAccessories.map(([en,cn,x,y,size,variant=""],slot)=>
-    `<li style="--slot:${slot}" aria-label="${t(en,cn)}"><span class="gift-sprite ${variant}" style="background-size:${1774/size*100}% auto;background-position:${100*(x-size/2)/(1774-size)}% ${100*(y-size/2)/(887-size)}%"></span></li>`).join('')}
+   ${holidayAccessories.map(([en,cn,source,y,size,variant=""],slot)=>
+    `<li style="--slot:${slot}" aria-label="${t(en,cn)}">${typeof source==="string" ? `<img class="gift-sprite" src="${source}" alt="">` : `<span class="gift-sprite ${variant}" style="background-size:${1774/size*100}% auto;background-position:${100*(source-size/2)/(1774-size)}% ${100*(y-size/2)/(887-size)}%"></span>`}</li>`).join('')}
    <li class="glint" aria-hidden="true" style="--slot:1.5"></li>
    <li class="glint" aria-hidden="true" style="--slot:3.5"></li>
    <li class="glint" aria-hidden="true" style="--slot:5.5"></li>
@@ -122,7 +122,7 @@ function reflection(){return section('author',t('Xueyi Jing','景雪怡')+'　'+
  ${line(t('Our story','品牌故事'),t('We design digital pet charms and clothing for real pets. With PAWZIO Pocket, we’re bringing matching looks to pet owners in Canada, on screen and in real life.','品牌专注于数字宠物挂件产品与实体宠物服饰，面向加拿大市场推出 PAWZIO Pocket 系列产品，为每一位宠主打造虚拟和现实双重世界的搭配体验。'))}
  <div class="actionline">${link('case',t('Back to top','回到顶部'),'btn ghost')}</div>`)}
 
-// English and Chinese labels, then centre and square viewport in the 1774 × 887 sprite sheet.
+// English and Chinese labels, then a standalone icon URL or centre and square viewport in the 1774 × 887 sprite sheet.
 const holidayAccessories=[
  ['Ballet shoes','芭蕾舞鞋',192,272,338],
  ['Walking cane','小手杖',550,240,374,'cane'],
@@ -131,7 +131,7 @@ const holidayAccessories=[
  ['Long ribbon bow','长蝴蝶结',1580,264,338],
  ['Heart collar','爱心项圈',192,689,338],
  ['Silk neckerchief','丝巾围脖',541,676,338],
- ['White moustache','白色小胡子',879,660,338,'white-moustache'],
+ ['White moustache','白色小胡子','assets/collection/white-moustache.svg'],
  ['Mini backpack','迷你背包',1220,659,338],
  ['Ballet leg wraps','芭蕾绑带',1574,665,346]
 ];

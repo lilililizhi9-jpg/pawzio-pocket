@@ -171,9 +171,9 @@ button.lcd:active{cursor:grabbing}
  animation:holidayTravel var(--period) linear infinite,holidayWave calc(var(--period) / 2) ease-in-out infinite;
  animation-delay:calc((var(--slot) + .5) * var(--period) / var(--count) * -1)
 }
-.digital-gifts .gift-sprite{background:url(../assets/collection/holiday-accessories.png) no-repeat;display:block;width:100%;aspect-ratio:1;animation:holidaySway 4.8s ease-in-out infinite alternate;animation-delay:calc(-1.2s * var(--slot))}
+.digital-gifts .gift-sprite{display:block;width:100%;aspect-ratio:1;animation:holidaySway 4.8s ease-in-out infinite alternate;animation-delay:calc(-1.2s * var(--slot))}
 .digital-gifts .cane{clip-path:inset(0 15%)}
-.digital-gifts .white-moustache{width:95%;filter:grayscale(1) brightness(2.95) contrast(1.45)}
+.digital-gifts span.gift-sprite{background-image:url(../assets/collection/holiday-accessories.png);background-repeat:no-repeat}
 .digital-gifts .glint::after{
  content:"";width:clamp(6px,.75vw,12px);aspect-ratio:1;
  background:#d6af65;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)
