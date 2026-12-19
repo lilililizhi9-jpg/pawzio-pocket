@@ -224,3 +224,19 @@ summary{font-size:1.04rem}
 #toc .languages button{flex:1}
 #toc .languages button[aria-pressed=true]{background:white}
 #toc .languages button:hover{background:var(--tint)}
+
+.pocketSpecs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,48px);margin-top:40px}
+.pocketSpecs>div,.fitGuide{border-top:1px solid var(--ink);padding-top:18px}
+.pocketSpecs h3,.fitGuide h3{font-size:1.2rem;margin:12px 0}
+.pocketSpecs p,.fitGuide .note{line-height:1.65;font-size:.96rem}
+.fitGuide{margin-top:48px}
+.folio .fitGuide .matrix :is(th,td){width:auto;padding:14px 6px;font-size:clamp(.8rem,1.05vw,1rem)}
+#end .contactPair{display:flex;gap:12px 4vw;flex-wrap:wrap;margin-top:36px;font-size:.95rem}
+.contactPair a{display:inline-block}
+#end .copyright{display:block;margin-top:24px;border:none;background:none;padding:0}
+@media(max-width:700px){
+.pocketSpecs{grid-template-columns:1fr}
+.pocketSpecs small{float:left;margin-right:14px}
+.pocketSpecs h3{margin-top:0}
+.folio .fitGuide .matrix :is(th,td){padding:10px 3px;font-size:.76rem;white-space:normal}
+}
