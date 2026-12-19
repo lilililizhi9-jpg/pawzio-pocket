@@ -24,10 +24,10 @@ function header(){
  $('#top').innerHTML=`<a class="word" href="#case" aria-label="PAWZIO">${wordmark()}</a>
  <div class="bar"><nav id="nav" aria-label="${t('Main','主导航')}">${items.map(([id,text])=>link(id,text,route()===id?'active':'')).join('')}</nav>
  <div class="utilities">${link('author',t('Our story','品牌故事'),'authorLink')}${langBar()}</div></div>`;
- $('#end').innerHTML=`<div class="wrap"><div class="rail"><span class="logo">PAWZIO</span><div class="row">${items.map(([id,label])=>link(id,label)).join('')}</div></div>
- <div class="contactPair"><div>${t('Official email','官方邮箱')} <a href="mailto:PAWZIOPOCKET@163.com">PAWZIOPOCKET@163.com</a></div>
- <div>${t('Contact us','联系我们')} <a href="mailto:Sherryjing8888@163.com">Sherryjing8888@163.com</a></div></div>
+ $('#end').innerHTML=`<div class="wrap"><div class="rail"><div class="footerBrand"><span class="logo">PAWZIO</span>
  <p class="note">${t('This site showcases our collections. Please email us about Vancouver stock and custom orders.','本网站为品牌产品系列展示页，温哥华现货与定制咨询详情请邮件联系')}</p>
+ <a class="footerMail" href="mailto:PAWZIOPOCKET@163.com">PAWZIOPOCKET@163.com</a></div>
+ <div class="row">${items.map(([id,label])=>link(id,label)).join('')}</div></div>
  <small class="copyright">© 2026 PAWZIO.</small></div>`;
 }
 function chapterToggle(){

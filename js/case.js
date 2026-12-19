@@ -76,18 +76,18 @@ function collectionPage(){return section('collection',t('Essentials lookbook','�
  ['S','33–37','23–26','2.5–4',t('Pomeranian','博美')],
  ['M','38–44','27–31','4–6',t('Bichon Frise','比熊')],
  ['L','45–52','32–37','6–9',t('Westie / Miniature Schnauzer','西高地 / 雪纳瑞')]
- ])}<p class="note">${t('Estimated body measurements. Please email us with chest and back measurements to confirm fit for your chosen style.','以上为估算参考。请测量爱犬胸围与背长，邮件确认具体款式的尺码。')}</p></div>`)}
+ ])}<p class="note">${t('These estimates are for reference. Please measure your dog’s chest and back length. A 2–3 cm variation is normal for manual measurements.','以上为估算参考，请测量爱犬胸围与背长。手工测量，误差2-3cm内属于正常范围。')}</p></div>`)}
 function marketPage(){return section('market',t('PAWZIO is launching in Vancouver so more Canadians can take a Pocket pup wherever they go.','PAWZIO 自温哥华首发，让 Pocket 小狗陪在更多人身边。'),`
  ${facts([
- [ '40%',t('Starter Set + an extra Essentials outfit · CA$168','入门套装 + 一件基础成衣 · 168 加元')],
- [ '60%',t('Starter Set + Tartan Cape · CA$188','入门套装 + 格纹披肩 · 188 加元')]
- ])}<p class="note">${t('Illustrative mix for an average order of CA$180 across these two combinations.','按 180 加元平均客单价测算的两种搭配占比示例，非实际销售数据。')}</p>
+ [ '40%<span class="choiceLabel">'+t('choose','选择')+'</span>',t('Starter Set','入门套装')],
+ [ '60%<span class="choiceLabel">'+t('choose','选择')+'</span>',t('Starter Set + accessories','入门套装➕选配饰品')]
+ ])}
  <div class="comparison"><div><h3>${t('Pocket Starter Set','Pocket 入门套装')}</h3><p>${t('Choose a Pocket and one Essentials outfit. The matching digital look is included. Save an extra CA$20 on the regular CA$139 set price.','入门套装包含 Pocket、基础成衣及同款数字造型。套装原价 139 加元，现额外优惠 20 加元。')}</p></div>
  <div class="stack prices">${[[t('Pocket on its own','Pocket 单品'),CATALOG.device.price],[t('Starter Set','入门套装'),CATALOG.set.price],[t('Pocket and outfit separately','挂件与基础成衣单价合计'),CATALOG.device.price+CATALOG.knit.price]].map(([label,v])=>`<div><div class="rail"><span>${label}</span><b data-price="${v}">${cash(v)}</b></div><div class="track"><i style="width:${100*v/(CATALOG.device.price+CATALOG.knit.price)}%"></i></div></div>`).join('')}</div></div>
 `)}
 function entryPage(){return section('entry',t('Vancouver launch · English and Chinese service','温哥华首发 · 中英双语服务'),`
  ${line(t('First stop','首站'),t('Vancouver is PAWZIO’s first stop in Canada. You can browse our collections in English or Chinese. All prices are in Canadian dollars.','温哥华是 PAWZIO 的加拿大首站。PAWZIO 官网提供中英双语系列介绍，销售价格以加元为单位。'))}
- ${line(t('Customize your Pocket','Pocket 定制服务'),t('Choose your favourite Pocket colour and digital outfit collection, then adopt a virtual pup.','选择心仪的Pocket色系与数字穿搭系列，领养一只电子小狗。'))}
+ ${line(t('Customize your Pocket','Pocket 定制服务'),t('Choose your favourite Pocket colour and digital outfit collection, then adopt a virtual pup. When your parcel arrives, enter the code included with each outfit to unlock it in your pup’s digital wardrobe.','选择心仪的Pocket色系与数字穿搭系列，领养一只电子小狗。到货后，激活随服装附赠的兑换码，开启 PAWZIO Pocket 小狗的数字衣柜。'))}
  ${fold(t('Wardrobe codes','衣柜兑换码'),t('Keep the card that comes with each garment. Enter the code on Pocket to add the matching outfit.','每件宠物服装都附带一张兑换卡。在 Pocket 上输入卡片上的兑换码即可解锁同款。'))}
  ${fold(t('A little tail wag','小狗的私藏搭配'),t('Dress your pup in the same outfit three times and a tiny paw print appears in your Pocket digital wardrobe. Next time your pup wears it, you’ll get a little tail wag.','同一套衣服穿满三次，Pocket数字衣柜里就会悄悄多一枚狗狗小爪印。下次换上这件衣服的时候，小狗会先摇摇尾巴。'))}
 `)}
@@ -102,7 +102,7 @@ function opsPage(){return section('ops',t('Your Pocket and sweater arrive togeth
  ].map(([h,d])=>'<li><h4>'+h+'</h4>'+d+'</li>').join('')}</ol>`)}
 
 `)}
-function campaignPage(){return section('acquire',t('One wardrobe. Two worlds.','一个衣柜，两个世界。')+'<br><small>'+t('PAWZIO Pocket includes a code for limited-edition digital accessories.','PAWZIO Pocket附赠限定款数字配饰兑换码。')+'</small>',`
+function campaignPage(){return section('acquire',t('One wardrobe. Two worlds.','一个衣柜，两个世界。')+'<br><small>'+t('For a holiday surprise in Canada, PAWZIO Pocket includes a code for limited-edition digital accessories.','我们希望提供惊喜的节日体验，在加拿大过节期间，PAWZIO Pocket附赠限定款数字配饰兑换码。')+'</small>',`
  ${line(t('Holiday gifts','节日礼物'),'')}
  <div class="holiday-edition">
   <ul class="digital-gifts" style="--count:${holidayAccessories.length}" aria-label="${t('Digital accessories','数字配饰')}">

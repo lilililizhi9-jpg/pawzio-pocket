@@ -231,8 +231,10 @@ summary{font-size:1.04rem}
 .pocketSpecs p,.fitGuide .note{line-height:1.65;font-size:.96rem}
 .fitGuide{margin-top:48px}
 .folio .fitGuide .matrix :is(th,td){width:auto;padding:14px 6px;font-size:clamp(.8rem,1.05vw,1rem)}
-#end .contactPair{display:flex;gap:12px 4vw;flex-wrap:wrap;margin-top:36px;font-size:.95rem}
-.contactPair a{display:inline-block}
+.facts .choiceLabel{margin-left:.65em;font:400 .95rem/1.4 var(--sans);letter-spacing:normal}
+#end .rail{align-items:flex-start}
+#end .footerBrand .note{margin:8px 0 0;font-size:.82rem;line-height:1.65}
+#end .footerMail{display:inline-block;margin-top:10px;font-size:.93rem}
 #end .copyright{display:block;margin-top:24px;border:none;background:none;padding:0}
 @media(max-width:700px){
 .pocketSpecs{grid-template-columns:1fr}
