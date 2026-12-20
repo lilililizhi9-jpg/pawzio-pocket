@@ -234,9 +234,8 @@ summary{font-size:1.04rem}
 .facts .choiceLabel{margin-left:.65em;font:400 .95rem/1.4 var(--sans);letter-spacing:normal}
 #end .rail{align-items:flex-start}
 #end .footerBrand .note{margin:8px 0 0;font-size:.82rem;line-height:1.65}
-#end .footerBrand{--mail-gap:17px}
-#end .footerMail{display:block;width:fit-content;margin-top:var(--mail-gap);font-size:.93rem}
-#end .copyright{display:block;margin-top:var(--mail-gap);border:none;background:none;padding:0}
+#end .footerMail{display:block;width:fit-content;margin-top:13px;font-size:.93rem}
+#end .copyright{display:block;margin-top:21px;border:none;background:none;padding:0}
 @media(max-width:700px){
 .pocketSpecs{grid-template-columns:1fr}
 .pocketSpecs small{float:left;margin-right:14px}
