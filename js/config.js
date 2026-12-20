@@ -1,7 +1,7 @@
 // Edit site-wide settings here. Files are relative to index.html.
 // Leave a filename empty to show a labelled space. Example: device: 'assets/device.webp'
 const MEDIA = {
-  ballet:'assets/collection/bichon.webp?v=ballet1', bridal:'assets/collection/bridal-silver.jpg?v=tulle2',
+  ballet:'assets/collection/bichon.webp?v=ballet2', bridal:'assets/collection/bridal-silver.jpg?v=tulle2',
   cover:'', device:'', back:'assets/collection/pocket-rear.png', set:'',
   knit:'assets/collection/maltese.webp', stripe:'assets/collection/pomeranian.webp', cape:'assets/collection/westie.webp', scarf:''
 };
