@@ -26,7 +26,7 @@ function casePage(){
  return `<section class="hero"><p>PAWZIO Pocket</p><h1>${t('With PAWZIO Pocket, your digital pet and your dog can wear matching outfits.','PAWZIO Pocket，让电子宠物和你的小狗穿上同款。')}</h1>${charmScene()}</section>
  <div class="contents"><div id="toc" hidden>${link('case',t('Home','首页'))}${Object.entries(chapterNames()).map(a=>link(...a)).join('')}${langBar()}</div>
  <button class="chapBtn" data-do="chapters" aria-expanded="false" aria-controls="toc">${t('Explore','探索')}</button></div>
- <div class="brandFilm"><video autoplay muted playsinline loop preload="auto" poster="assets/cover.jpg" src="assets/film24.mp4?v=round2" aria-label="PAWZIO Vancouver"></video></div>
+ <div class="brandFilm"><video autoplay muted playsinline loop preload="auto" poster="assets/cover.jpg" src="assets/film24.mp4?v=heart1" aria-label="PAWZIO Vancouver"></video></div>
  <div class="folio">${overviewPage()+offerPage()+collectionPage()+marketPage()+homePortrait(false)+entryPage()+opsPage()+homePortrait(true)+campaignPage()+reflection()}</div>`;
 }
 function overviewPage(){
