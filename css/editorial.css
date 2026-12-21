@@ -231,7 +231,19 @@ summary{font-size:1.04rem}
 .pocketSpecs p,.fitGuide .note{line-height:1.65;font-size:.96rem}
 .fitGuide{margin-top:48px}
 .folio .fitGuide .matrix :is(th,td){width:auto;padding:14px 6px;font-size:clamp(.8rem,1.05vw,1rem)}
-.facts .choiceLabel{margin-left:.65em;font:400 .95rem/1.4 var(--sans);letter-spacing:normal}
+#market .facts strong{font:600 clamp(1rem,2.2vw,2.65rem)/1.15 var(--sans);letter-spacing:-.035em}
+#offer details,.folio .strip details{margin-left:0}
+.deviceSpecs{display:grid;grid-template-columns:max-content 1fr;gap:.65em 2em;line-height:1.55;font-size:1rem}
+.deviceSpecs dt{font-weight:550}
+.deviceSpecs dd{margin:0}
+.folio .strip details{margin-top:0}
+.folio .strip details>div,#ops details>div{font-size:.96rem;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:520px){
+ #market .sectionbody>.facts{grid-template-columns:1fr;gap:22px}
+ #market .facts strong{font-size:1.25rem}
+ .deviceSpecs{grid-template-columns:1fr;gap:.2em}
+ .deviceSpecs dd+dt{margin-top:.65em}
+}
 #end .rail{align-items:flex-start}
 #end .footerBrand .note{margin:8px 0 0;font-size:.82rem;line-height:1.65}
 #end .footerMail{display:block;width:fit-content;margin-top:13px;font-size:.93rem}

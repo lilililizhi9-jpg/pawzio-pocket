@@ -46,11 +46,28 @@ function offerPage(){return section('offer',t('Every PAWZIO outfit comes with a 
  [t('Offline play','离线运行'),t('Three physical buttons, no internet required. A little Y2K companion in your palm.','实体三键交互，无需联网，回归纯粹的 Y2K 掌上陪伴。')],
  [t('Digital wardrobe','数字衣橱'),t('Enter the code included with your garment to unlock the matching look on your device.','输入实衣专属兑换码，即可本地解锁电子衣橱。')]
  ].map(([title,body],i)=>`<div><small>0${i+1}</small><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
+ ${fold(t('Product specifications','产品规格'),`<dl class="deviceSpecs">${[
+  [t('Case','机身'),t('Double-layer clear polycarbonate (PC) with a concealed snap-on back','双层透明聚碳酸酯（PC），暗扣式背盖')],
+  [t('Colours','配色'),colours.map(k=>t(...shells[k])).join(t(', ','、'))],
+  [t('Controls','操作方式'),t('Three physical buttons. Works offline.','三枚实体按键，离线使用')],
+  [t('Pocket pups','电子小狗'),dogs.map(k=>t(...breeds[k])).join(t(', ','、'))],
+  [t('Digital wardrobe','数字衣柜'),t('Enter the code from the card included with your garment to unlock its matching look on Pocket.','在 Pocket 上输入随衣附赠的兑换码，即可解锁同款造型。')]
+ ].map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join('')}</dl>`)}
  `)}
 function lookPhoto(id,interactive=false){
  const dog={knit:'maltese',stripe:'pom',ballet:'bichon',cape:'westie',bridal:'schnauzer'}[id];
  if(!interactive)return `<img class="look-photo" loading="lazy" width="1536" height="1024" src="${MEDIA[id]}" alt="${t(...CATALOG[id].name)} · ${t(...breeds[dog])}">`;
  return `<button type="button" class="look-window" aria-pressed="false" aria-label="${t('Show garment','查看平铺图')} · ${t(...CATALOG[id].name)}"><img draggable="false" loading="lazy" width="1536" height="1024" src="${MEDIA[id]}" alt="${t(...CATALOG[id].name)} · ${t(...breeds[dog])}"></button>`;
+}
+function garmentCare(id){
+ const care={
+  knit:['Cable knit with an embroidered heart. Reshape while damp and dry flat to keep the knit from stretching.','绞花针织，背部饰有爱心刺绣。洗后轻轻整理衣形，平铺晾干，避免悬挂拉长。'],
+  stripe:['Colour-block panels with angled snaps. Fasten the snaps and gently blot small marks with a soft, damp cloth. Follow the care label for washing.','拼色面料，斜襟按扣。清洁前扣好按扣，用柔软湿布局部轻按污渍。洗涤方式请以衣内洗标为准。'],
+  ballet:['Two layers of tulle with a satin bow. Keep away from hooks and zips. Smooth the layers by hand and air dry in the shade.','双层薄纱搭配缎带蝴蝶结。避开拉链和搭扣，洗后用手轻轻理顺裙摆，置于阴凉处晾干。'],
+  cape:['Tartan fabric with a velvet bow and heart clasp. Fasten the clasp before storing and avoid pressing the velvet.','格纹面料搭配丝绒蝴蝶结。收纳前扣好心形搭扣，避免挤压或直接熨烫绒面。'],
+  bridal:['Embroidered lace with pearl detailing. Blot marks gently with a soft cloth. Store flat and separately to protect the lace.','刺绣蕾丝配双排珍珠装饰。用软布轻按污渍，避开珠饰。单独平放收纳，避免蕾丝勾丝。']
+ };
+ return fold(t('Fabric & care','面料与护理'),t(...care[id]));
 }
 function collectionPage(){return section('collection',t('Essentials lookbook','基础款展示'),`
  <div class="look-tools">
@@ -62,7 +79,7 @@ function collectionPage(){return section('collection',t('Essentials lookbook','�
  ['ballet','Bichon Frise','比熊','Black ribbon traces both layers of pink tulle. The twin-dog heart sits at the centre of the satin bow.','黑色滚边勾勒出两层粉纱，双犬爱心缀在腰后缎带结中央。'],
  ['cape','Westie','西高地','A heart-shaped clasp fastens the velvet bow.','黑色蝴蝶结中央的心形搭扣，呼应披肩的酒红格纹。'],
  ['bridal','Miniature Schnauzer','雪纳瑞','Two strands of pearls meet at a silver heart clasp on the embroidered lace capelet.','双排珍珠沿刺绣蕾丝披肩垂落，在胸前的银色爱心扣相接。']
- ].map(([id,en,cn,a,b])=>`<figure>${lookPhoto(id,true)}<figcaption><h4>${t(...CATALOG[id].name)}<span>${t('CA$'+CATALOG[id].price,CATALOG[id].price+' 加元')}</span></h4><p>${t(en,cn)} · ${t(a,b)}</p></figcaption></figure>`).join('')}</div>
+ ].map(([id,en,cn,a,b])=>`<figure>${lookPhoto(id,true)}<figcaption><h4>${t(...CATALOG[id].name)}<span>${t('CA$'+CATALOG[id].price,CATALOG[id].price+' 加元')}</span></h4><p>${t(en,cn)} · ${t(a,b)}</p>${garmentCare(id)}</figcaption></figure>`).join('')}</div>
  ${satinFilm()}
  <div class="opening extras"><h2>${t('Collection','成衣系列')}</h2><p>${t('Extras lookbook','选配款展示')}</p></div>
  <div class="lookbook extras-grid">${[
@@ -71,7 +88,7 @@ function collectionPage(){return section('collection',t('Essentials lookbook','�
  ['bag',149,'For you','主人配件','Powder blue mini tote','雾蓝小方包']
  ].map(([file,price,en,cn,a,b])=>`<figure><img loading="lazy" width="1024" height="1024" src="assets/collection/${file}.webp" alt="${t(a,b)}"><figcaption><h4>${t(en,cn)}<span>${t('CA$'+price,price+' 加元')}</span></h4><p>${t(a,b)}</p></figcaption></figure>`).join('')}</div>
  <div class="fitGuide"><h3>${t('Size guide','尺码参考')}</h3>
- ${matrix([t('Size','尺码'),t('Chest (cm)','胸围 (cm)'),t('Back (cm)','背长 (cm)'),t('Weight (kg)','参考体重 (kg)'),t('Breed examples','适配犬种')],[
+ ${matrix([t('Size','尺码'),t('Chest (cm)','胸围 (cm)'),t('Back (cm)','背长 (cm)'),t('Weight (kg)','参考体重 (kg)'),t('Breed examples','参考犬种')],[
  ['XS','28–32','19–22','1.5–2.5',t('Maltese','马尔济斯')],
  ['S','33–37','23–26','2.5–4',t('Pomeranian','博美')],
  ['M','38–44','27–31','4–6',t('Bichon Frise','比熊')],
@@ -79,8 +96,8 @@ function collectionPage(){return section('collection',t('Essentials lookbook','�
  ])}<p class="note">${t('These estimates are for reference. Please measure your dog’s chest and back length. A 2–3 cm variation is normal for manual measurements.','以上为估算参考，请测量爱犬胸围与背长。手工测量，误差2-3cm内属于正常范围。')}</p></div>`)}
 function marketPage(){return section('market',t('PAWZIO is launching in Vancouver so more Canadians can take a Pocket pup wherever they go.','PAWZIO 自温哥华首发，让 Pocket 小狗陪在更多人身边。'),`
  ${facts([
- [ '40%<span class="choiceLabel">'+t('choose','选择')+'</span>',t('Starter Set','入门套装')],
- [ '60%<span class="choiceLabel">'+t('choose','选择')+'</span>',t('Starter Set + accessories','入门套装➕选配饰品')]
+ ['01　Starter Set',t('Start with your first matching look.','从第一套同款穿搭开始。')],
+ ['02　Personalise',t('Choose more looks for your dog.','为你的小狗挑选更多造型。')]
  ])}
  <div class="comparison"><div><h3>${t('Pocket Starter Set','Pocket 入门套装')}</h3><p>${t('Choose a Pocket and one Essentials outfit. The matching digital look is included. Save an extra CA$20 on the regular CA$139 set price.','入门套装包含 Pocket、基础成衣及同款数字造型。套装原价 139 加元，现额外优惠 20 加元。')}</p></div>
  <div class="stack prices">${[[t('Pocket on its own','Pocket 单品'),CATALOG.device.price],[t('Starter Set','入门套装'),CATALOG.set.price],[t('Pocket and outfit separately','挂件与基础成衣单价合计'),CATALOG.device.price+CATALOG.knit.price]].map(([label,v])=>`<div><div class="rail"><span>${label}</span><b data-price="${v}">${cash(v)}</b></div><div class="track"><i style="width:${100*v/(CATALOG.device.price+CATALOG.knit.price)}%"></i></div></div>`).join('')}</div></div>
@@ -93,14 +110,16 @@ function entryPage(){return section('entry',t('Vancouver launch · English and C
 `)}
 function opsPage(){return section('ops',t('Your Pocket and sweater arrive together. Need a different size? Contact us with your order number within 15 days of delivery. Please keep the garment unworn with the tags attached.','挂件和针织衫一起到家。尺码不合，可在签收后 15 天内凭订单号申请换码。请保持服装未穿着、吊牌完好。'),`
  ${line(t('Direct shipping from China','中国直邮加拿大'),t(`Choose from the full collection. Standard delivery takes an estimated 8–14 business days. Shipping is CA$9 or free on orders of ${cash(FREE_STANDARD_FROM)} or more. Express delivery is CA$18 and takes an estimated 4–7 business days.`,`全系列均可选购。标准配送预计 8 至 14 个工作日送达，运费 9 加元，满 ${FREE_STANDARD_FROM} 加元免标准运费。加急配送 18 加元，预计 4 至 7 个工作日送达。`))}
- ${line(t('Shipping from Canada','加拿大本地仓配送'),t('In-stock styles ship from our Canadian warehouse and typically arrive in 2–5 business days. Shipping is CA$12 per order. Holiday orders of CA$150 or more ship free.','本地仓现货款预计 2 至 5 个工作日送达，每单运费 12 加元。节日满 150 加元免邮。'))}
+ ${line(t('Shipping from Canada','加拿大本地仓配送'),t('In-stock styles ship from our Canadian warehouse and typically arrive in 2–5 business days. Shipping is CA$12 per order. Holiday orders of CA$150 or more ship free.','本地仓现货款预计 2 至 5 个工作日送达，每单运费 12 加元。节日期间满 150 加元免邮。'))}
  ${line(t('How delivery works','配送流程'),`<ol class="flow">${[
  [t('01 Packing','01 合包'),t('Pocket, garment and wardrobe card.','挂件、服装、兑换卡一同装箱。')],
  [t('02 Dispatch','02 发运'),t('Your parcel leaves the selected warehouse.','由所选仓库发货。')],
  [t('03 Customs','03 清关'),t('Only orders shipped from China go through customs.','仅中国直邮订单需办理入境手续。')],
  [t('04 Delivery','04 派送'),t('Local delivery to your door.','当地承运商配送到家。')]
  ].map(([h,d])=>'<li><h4>'+h+'</h4>'+d+'</li>').join('')}</ol>`)}
-
+ ${fold(t('Electronic product support','电子产品售后'),t('For help with the Pocket screen, buttons or wardrobe codes, email ','如遇 Pocket 屏幕显示异常、按键失灵或兑换码无法使用，请发邮件至 ')+
+  '<a class="link" href="mailto:pawzio.studio@proton.me">pawzio.studio@proton.me</a>'+
+  t(' with your order number and a description of the issue. Photos or a short video are welcome. Please keep your Pocket and code card and wait for our reply before sending anything back.','，注明订单号和问题详情，可附照片或短视频。请保留设备和兑换卡，待收到回复后再安排寄回。'))}
 `)}
 function campaignPage(){return section('acquire',t('One wardrobe. Two worlds.','一个衣柜，两个世界。')+'<br><small>'+t('For a holiday surprise in Canada, PAWZIO Pocket includes a code for limited-edition digital accessories.','我们希望提供惊喜的节日体验，在加拿大过节期间，PAWZIO Pocket附赠限定款数字配饰兑换码。')+'</small>',`
  ${line(t('Holiday gifts','节日礼物'),'')}
