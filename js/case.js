@@ -49,7 +49,6 @@ function offerPage(){return section('offer',t('Every PAWZIO outfit comes with a 
  ${fold(t('Product specifications','产品规格'),`<dl class="deviceSpecs">${[
   [t('Battery','电池类型'),t('Built-in rechargeable lithium-ion battery','内置可充电锂离子电池')],
   [t('Charging port','充电接口'),'USB-C'],
-  [t('Estimated battery life','设计续航'),t('About 7 days per charge with 15 minutes of play a day','每天互动 15 分钟，充满电约可使用 7 天')],
   [t('Display','屏幕背光'),t('Colour LCD with three brightness settings','彩色液晶屏，背光亮度三档可调')],
   [t('Warranty','保修期限'),t('12 months from the date of delivery','自签收之日起 12 个月')]
  ].map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join('')}</dl>`)}
