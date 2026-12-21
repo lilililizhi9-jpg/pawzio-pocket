@@ -43,7 +43,7 @@ function offerPage(){return section('offer',t('Every PAWZIO outfit comes with a 
  ${wardrobeView()}
  <div class="pocketSpecs">${[
  [t('Construction','外观工艺'),t('Two clear polycarbonate layers with a concealed snap-on back.','双层透明 PC 包覆，一体化暗扣背盖设计。')],
- [t('Offline play','离线运行'),t('Three physical buttons, no internet required. A little Y2K companion in your palm.','实体三键交互，无需联网，回归纯粹的 Y2K 掌上陪伴。')],
+ [t('Pocket pet','掌上宠物'),t('Three physical buttons. A little Y2K companion in your palm.','实体三键交互，回归纯粹的 Y2K 掌上陪伴。')],
  [t('Digital wardrobe','数字衣橱'),t('Enter the code included with your garment to unlock the matching look on your device.','输入实衣专属兑换码，即可本地解锁电子衣橱。')]
  ].map(([title,body],i)=>`<div><small>0${i+1}</small><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
  ${fold(t('Product specifications','产品规格'),`<dl class="deviceSpecs">${[
