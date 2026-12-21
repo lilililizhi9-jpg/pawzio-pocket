@@ -233,6 +233,10 @@ summary{font-size:1.04rem}
 .folio .fitGuide .matrix :is(th,td){width:auto;padding:14px 6px;font-size:clamp(.8rem,1.05vw,1rem)}
 #market .facts strong{font:600 clamp(1rem,2.2vw,2.65rem)/1.15 var(--sans);letter-spacing:-.035em}
 #offer details,.folio .strip details{margin-left:0}
+#offer .pocketSpecs+details{border-block-end:0}
+.garmentInfo dt{font-weight:550}
+.garmentInfo dd{margin:.15em 0 0;color:var(--muted)}
+.garmentInfo dd+dt{margin-top:.75em}
 .deviceSpecs{display:grid;grid-template-columns:max-content 1fr;gap:.65em 2em;line-height:1.55;font-size:1rem}
 .deviceSpecs dt{font-weight:550}
 .deviceSpecs dd{margin:0}

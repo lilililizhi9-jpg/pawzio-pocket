@@ -47,11 +47,11 @@ function offerPage(){return section('offer',t('Every PAWZIO outfit comes with a 
  [t('Digital wardrobe','数字衣橱'),t('Enter the code included with your garment to unlock the matching look on your device.','输入实衣专属兑换码，即可本地解锁电子衣橱。')]
  ].map(([title,body],i)=>`<div><small>0${i+1}</small><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
  ${fold(t('Product specifications','产品规格'),`<dl class="deviceSpecs">${[
-  [t('Case','机身'),t('Double-layer clear polycarbonate (PC) with a concealed snap-on back','双层透明聚碳酸酯（PC），暗扣式背盖')],
-  [t('Colours','配色'),colours.map(k=>t(...shells[k])).join(t(', ','、'))],
-  [t('Controls','操作方式'),t('Three physical buttons. Works offline.','三枚实体按键，离线使用')],
-  [t('Pocket pups','电子小狗'),dogs.map(k=>t(...breeds[k])).join(t(', ','、'))],
-  [t('Digital wardrobe','数字衣柜'),t('Enter the code from the card included with your garment to unlock its matching look on Pocket.','在 Pocket 上输入随衣附赠的兑换码，即可解锁同款造型。')]
+  [t('Battery','电池类型'),t('Built-in rechargeable lithium-ion battery','内置可充电锂离子电池')],
+  [t('Charging port','充电接口'),'USB-C'],
+  [t('Estimated battery life','设计续航'),t('About 7 days per charge with 15 minutes of play a day','每天互动 15 分钟，充满电约可使用 7 天')],
+  [t('Display','屏幕背光'),t('Colour LCD with three brightness settings','彩色液晶屏，背光亮度三档可调')],
+  [t('Warranty','保修期限'),t('12 months from the date of delivery','自签收之日起 12 个月')]
  ].map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join('')}</dl>`)}
  `)}
 function lookPhoto(id,interactive=false){
@@ -60,14 +60,24 @@ function lookPhoto(id,interactive=false){
  return `<button type="button" class="look-window" aria-pressed="false" aria-label="${t('Show garment','查看平铺图')} · ${t(...CATALOG[id].name)}"><img draggable="false" loading="lazy" width="1536" height="1024" src="${MEDIA[id]}" alt="${t(...CATALOG[id].name)} · ${t(...breeds[dog])}"></button>`;
 }
 function garmentCare(id){
- const care={
-  knit:['Cable knit with an embroidered heart. Reshape while damp and dry flat to keep the knit from stretching.','绞花针织，背部饰有爱心刺绣。洗后轻轻整理衣形，平铺晾干，避免悬挂拉长。'],
-  stripe:['Colour-block panels with angled snaps. Fasten the snaps and gently blot small marks with a soft, damp cloth. Follow the care label for washing.','拼色面料，斜襟按扣。清洁前扣好按扣，用柔软湿布局部轻按污渍。洗涤方式请以衣内洗标为准。'],
-  ballet:['Two layers of tulle with a satin bow. Keep away from hooks and zips. Smooth the layers by hand and air dry in the shade.','双层薄纱搭配缎带蝴蝶结。避开拉链和搭扣，洗后用手轻轻理顺裙摆，置于阴凉处晾干。'],
-  cape:['Tartan fabric with a velvet bow and heart clasp. Fasten the clasp before storing and avoid pressing the velvet.','格纹面料搭配丝绒蝴蝶结。收纳前扣好心形搭扣，避免挤压或直接熨烫绒面。'],
-  bridal:['Embroidered lace with pearl detailing. Blot marks gently with a soft cloth. Store flat and separately to protect the lace.','刺绣蕾丝配双排珍珠装饰。用软布轻按污渍，避开珠饰。单独平放收纳，避免蕾丝勾丝。']
- };
- return fold(t('Fabric & care','面料与护理'),t(...care[id]));
+ const [fabric,care]={
+  knit:[
+   t('Wool and acrylic blend.','羊毛与腈纶混纺。'),
+   t('Hand wash in cold water. Gently reshape and lay flat to dry.','冷水轻柔手洗，整理衣形后平铺晾干，避免悬挂拉长。')],
+  stripe:[
+   t('Nylon shell with polyester shoulder panels.','衣身采用锦纶，肩部拼接聚酯纤维。'),
+   t('Fasten the snaps. Blot marks with a damp cloth and air dry in the shade.','扣好按扣，用柔软的湿布轻按污渍，置于阴凉处晾干。')],
+  ballet:[
+   t('Polyester and elastane velvet bodice with nylon tulle sleeves and skirt.','上身为聚酯纤维与氨纶混纺丝绒，泡泡袖和裙摆采用锦纶薄纱。'),
+   t('Hand wash separately in cold water. Smooth each layer of tulle and air dry away from direct sunlight.','冷水单独手洗，逐层理顺裙摆后阴干，避免勾丝。')],
+  cape:[
+   t('Wool and polyester tartan with a polyester fleece collar and satin lining.','格纹衣身为羊毛与聚酯纤维混纺，仿羊羔绒领和缎面里料均为聚酯纤维。'),
+   t('Blot marks with a damp cloth. Lay flat to dry and keep the iron away from the collar and bow.','用湿布轻按污渍，平铺晾干。绒领和蝴蝶结请勿熨烫。')],
+  bridal:[
+   t('Embroidered nylon tulle with a polyester satin collar.','裙身采用锦纶刺绣网纱，翻领采用聚酯纤维缎面。'),
+   t('Spot clean with a soft cloth, avoiding the pearls. Store flat and separately to protect the embroidery.','用软布局部轻拭，避开珠饰。单独平放收纳，避免刺绣勾丝。')]
+ }[id];
+ return fold(t('Fabric & care','面料与护理'),`<dl class="garmentInfo"><dt>${t('Composition','面料成分')}</dt><dd>${fabric}</dd><dt>${t('Care','洗护建议')}</dt><dd>${care}</dd></dl>`);
 }
 function collectionPage(){return section('collection',t('Essentials lookbook','基础款展示'),`
  <div class="look-tools">
